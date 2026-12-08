@@ -142,3 +142,17 @@ test('inventory tabs and sample exports work without private data', async ({ pag
   expect(JSON.stringify(data)).not.toContain('hashed_password');
   expect(failures).toEqual([]);
 });
+
+test('public preorder default route loads sample catalog without 404 or errors', async ({ page }) => {
+  const failures: string[] = [];
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('response', (r) => {
+    if (r.status() >= 400) failures.push(`${r.status()} ${r.url()}`);
+  });
+  const resp = await page.goto('/preorder/default');
+  expect(resp?.status()).toBe(200);
+  await expect(page.getByText(/Basil pesto/i).first()).toBeVisible({ timeout: 15000 });
+  expect(failures).toEqual([]);
+  expect(errors).toEqual([]);
+});

@@ -88,7 +88,7 @@ function getOrCreateSubmissionReference(publicToken: string): string {
 
 export default function PublicPreorderPage() {
   const params = useParams<{ publicToken: string }>();
-  const publicToken = params.publicToken;
+  const publicToken = params?.publicToken || "default";
   const [catalog, setCatalog] = useState<PublicPreorderCatalog | null>(null);
   const [draft, setDraft] = useState<PreorderDraft>(EMPTY_DRAFT);
   const [search, setSearch] = useState("");

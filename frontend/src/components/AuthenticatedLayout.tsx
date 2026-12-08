@@ -128,6 +128,8 @@ export default function LayoutClient({ children }: LayoutClientProps) {
         setIsCmdOpen(prev => !prev);
         setCmdSearch("");
         setSelectedCmdIdx(0);
+      } else if (e.key === "Escape") {
+        setIsCmdOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -435,7 +437,7 @@ export default function LayoutClient({ children }: LayoutClientProps) {
       {/* Brand stays visible while the navigation list scrolls independently. */}
       <div className="flex h-16 shrink-0 items-center gap-3 border-b border-[#ece5da] bg-white px-5 pr-16 shadow-3xs lg:px-6 lg:pr-6">
         <div className="h-9 w-9 shrink-0 overflow-hidden rounded-xl shadow-md">
-          <Image src="/hh-logo.png" alt="H+H Hub Logo" width={36} height={36} className="h-full w-full object-cover" />
+          <Image src="/hh-logo.png" alt="H+H Hub Logo" width={36} height={36} priority className="h-full w-full object-cover" />
         </div>
         <div className="flex min-w-0 flex-col">
           <span className="font-heading text-sm font-black leading-none tracking-wide text-[#2d1f0e]">H+H Hub</span>
