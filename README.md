@@ -1,12 +1,22 @@
-# H+H Hub — food operations prototype
+# Food Manufacturing Operations Platform
 
-An AI-assisted portfolio prototype exploring inventory, recipe costing, purchasing, consignment, market sales and reporting with Next.js, FastAPI and SQLAlchemy.
+[Explore the sandbox](https://food-operations-erp-demo.vercel.app/) · [Portfolio](https://aarontagapan.vercel.app/)
 
-[Case study](https://aarontagapan.vercel.app/work/hh-hub) · [Hosted demo](https://food-operations-erp-demo.vercel.app)
+This fictional-data sandbox shows how inventory, recipe costs, production, and sales interact in an in-progress food operations platform. The public version focuses on selected workflows and runs separately from the private application.
 
-## Public demo — October 27, 2026
+## Try a workflow
 
-The public entry uses the original H+H interface: dashboard, inventory, recipe costing, production, wholesale, consignment, Market Events, facility tasks, timesheets, preorders and settings. `/demo` and `/login` redirect to the original dashboard. Switch between sample Owner and Staff views in the demo banner.
+1. Open Inventory and note the quantity of a sample product.
+2. Use Wholesale POS to log a sale for that product. Check the invoice and return to Inventory to see the stock change.
+3. Refresh the page to restore the original sample records. You can also switch between Owner and Staff in the demo banner.
+
+## What was tested
+
+On December 17, 2026, six Chromium checks passed against the [deployed revision](https://github.com/Aaron840588/food-operations-erp-demo/commit/700d34c3d1a4ffa373a8a6a8821d92658874ff6f). They covered screen navigation, task updates and reset, a wholesale sale and stock change, mobile navigation, sample exports, and the preorder catalog. The local frontend build and nine helper tests also passed.
+
+The sandbox excludes private integrations and some newer reporting and accounting screens. These checks cover the public workflows only.
+
+## How the sandbox works
 
 The frontend sends serialized operations to `/api/demo-workspace`. Each request creates an isolated in-memory SQLite database, restores a bounded sample snapshot, runs the existing ERP business handler, then returns a new snapshot. The snapshot stays in the browser document's memory; refreshing restores fictional seed records. Browser-side requests are serialized to preserve updates. There is no shared demo database, private production connection, or real account login. Sample role selection grants access only to that visitor's fictional data.
 
@@ -14,7 +24,7 @@ The public backend defaults to `PUBLIC_DEMO_MODE=true`, ignores configured produ
 
 Google Sheets connections, push subscriptions and private file/photo uploads are deliberately unavailable in the public sample. Their panels explain the limitation. Existing synthetic timesheet calculator examples remain available. The Market Events journal uses an in-memory IndexedDB implementation in public mode and resets on refresh. Owner-view JSON backups export the complete fictional workspace and omit password and form-token hash fields. Real device printing, native sharing and external account integrations require separate validation.
 
-The former reduced interface was removed. This release restores the original screens and business logic; it does not claim that private external integrations are connected.
+The public workspace uses fictional records throughout.
 
 ## Stack and architecture
 
@@ -70,7 +80,7 @@ npm audit --omit=dev
 
 Install `pip-audit` separately for the dependency scan. Keep `backend/requirements.txt` and `backend/app/requirements.txt` identical. CI verifies both manifests and runs these checks.
 
-CI runs 161 backend tests, 9 frontend helper tests, original-interface browser workflows, lint, TypeScript, build and dependency audits. The October 27 dependency refresh reports zero npm vulnerabilities, including development dependencies. See [release notes](RELEASE_NOTES.md), [engineering constraints](AGENTS.md), [current context](PROJECT_CONTEXT.md) and [documentation index](docs/README.md).
+The [quality workflow](https://github.com/Aaron840588/food-operations-erp-demo/actions) covers backend tests, frontend helpers, browser workflows, lint, TypeScript, builds, and dependency audits. See [release notes](RELEASE_NOTES.md), [engineering constraints](AGENTS.md), [current context](PROJECT_CONTEXT.md) and [documentation index](docs/README.md).
 
 ## Privacy and license
 
