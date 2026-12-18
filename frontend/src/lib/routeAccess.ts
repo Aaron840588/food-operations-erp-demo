@@ -22,6 +22,7 @@ export function getAuthenticatedHomePath(role: string | null | undefined): strin
 
 export function isRouteAllowedForRole(role: string | null | undefined, pathname: string): boolean {
   if (role === "owner") return true;
+  if (matchesRoutePrefix(pathname, "/market-events/tally")) return false;
   if (role !== "staff") return false;
 
   return STAFF_ALLOWED_ROUTE_PREFIXES.some(prefix => matchesRoutePrefix(pathname, prefix));

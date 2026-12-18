@@ -157,7 +157,7 @@ export default function MrpForecast({ mrpProjections, suppliers, onRefresh: _onR
             <div className="p-4 border border-dashed border-slate-300 rounded-xl bg-slate-50 font-mono text-[10px] text-slate-800 space-y-3 leading-relaxed shadow-inner">
               <div className="flex justify-between items-start border-b border-slate-200 pb-2">
                 <div>
-                  <span className="font-extrabold text-slate-900 block">H+H FOODS</span>
+                  <span className="font-extrabold text-slate-900 block">FOOD OPERATIONS</span>
                   <span className="text-[9px] text-slate-400 block mt-0.5">DRAFT PURCHASE ORDER</span>
                 </div>
                 <span className="font-bold text-slate-550">{draftPo.po_number}</span>

@@ -621,7 +621,7 @@ export default function SettingsPage() {
               </CardHeader>
               <CardContent className="p-6 md:p-8 space-y-5">
                 <div className="p-5 bg-[#fcf8f2] border border-[#ece5da] rounded-2xl text-xs md:text-sm font-semibold text-slate-600 leading-relaxed">
-                  <p>Click the button below to publish a force-refresh signal to the server. All active client browsers and tablet endpoints running the H+H Hub will immediately perform a hard reload to check for version changes.</p>
+                  <p>Click the button below to publish a force-refresh signal to the server. All active client browsers and tablet endpoints running the Food Operations will immediately perform a hard reload to check for version changes.</p>
                 </div>
                 <div className="flex justify-end pt-3">
                   <Button

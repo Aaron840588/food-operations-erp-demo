@@ -55,7 +55,7 @@ export function shouldPersistInGenericOfflineQueue(path: string, method: string)
 export function getUnconfirmedMutationMessage(path: string, method: string): string {
   switch (classifyOfflineRequest(path, method)) {
     case "auth":
-      return "This sign-in request could not reach H+H. No credentials were saved. Reconnect and try again.";
+      return "This sign-in request could not reach Food Operations. No credentials were saved. Reconnect and try again.";
     case "financial":
       return /^\/market-events\/\d+\/sales$/.test(path)
         ? "The Market POS sale could not be confirmed and was not added to the generic replay queue."
@@ -69,6 +69,6 @@ export function getUnconfirmedMutationMessage(path: string, method: string): str
     case "production":
       return "Production completion could not be confirmed and was not queued. Reconnect, then retry the same date and targets; completion is idempotent.";
     default:
-      return "H+H could not confirm this change. It was not saved for automatic replay. Reconnect, refresh the record, and try again to avoid applying the change twice.";
+      return "Food Operations could not confirm this change. It was not saved for automatic replay. Reconnect, refresh the record, and try again to avoid applying the change twice.";
   }
 }

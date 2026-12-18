@@ -14,6 +14,7 @@ import {
   isRouteAllowedForRole,
 } from "@/lib/routeAccess";
 import {
+  ChartColumn,
   LayoutDashboard,
   ChefHat,
   CalendarRange,
@@ -41,7 +42,10 @@ interface LayoutClientProps {
 const NAV_SECTIONS = [
   {
     title: "Overview",
-    items: [{ name: "Dashboard", path: "/", icon: LayoutDashboard }]
+    items: [
+      { name: "Dashboard", path: "/", icon: LayoutDashboard },
+      ...(PUBLIC_DEMO ? [{ name: "Sales reports", path: "/analytics", icon: ChartColumn }] : []),
+    ]
   },
   {
     title: "Sales & Orders",
@@ -426,6 +430,7 @@ export default function LayoutClient({ children }: LayoutClientProps) {
 
   const getPageTitle = (path: string) => {
     if (path === "/") return "Dashboard";
+    if (path === "/books" || path === "/market-events/tally") return "Sales reports";
     const found = categories
       .flatMap(c => c.items)
       .find(i => i.path === path);
@@ -437,10 +442,10 @@ export default function LayoutClient({ children }: LayoutClientProps) {
       {/* Brand stays visible while the navigation list scrolls independently. */}
       <div className="flex h-16 shrink-0 items-center gap-3 border-b border-[#ece5da] bg-white px-5 pr-16 shadow-3xs lg:px-6 lg:pr-6">
         <div className="h-9 w-9 shrink-0 overflow-hidden rounded-xl shadow-md">
-          <Image src="/hh-logo.png" alt="H+H Hub Logo" width={36} height={36} priority className="h-full w-full object-cover" />
+          <Image src="/grain.svg" alt="Food Operations Logo" width={36} height={36} priority className="h-full w-full object-cover" />
         </div>
         <div className="flex min-w-0 flex-col">
-          <span className="font-heading text-sm font-black leading-none tracking-wide text-[#2d1f0e]">H+H Hub</span>
+          <span className="font-heading text-sm font-black leading-none tracking-wide text-[#2d1f0e]">Food Operations</span>
           <span className="mt-1 text-[9px] font-bold tracking-[0.12em] text-accent">OPERATIONS PLATFORM</span>
         </div>
       </div>
@@ -469,7 +474,7 @@ export default function LayoutClient({ children }: LayoutClientProps) {
                 <div className="space-y-0.5 pt-0.5">
                   {cat.items.map((item) => {
                     const Icon = item.icon;
-                    const isActive = pathname === item.path;
+                    const isActive = pathname === item.path || (item.path === "/analytics" && ["/books", "/market-events/tally"].includes(pathname));
                     return (
                       <Link
                         key={item.name}
@@ -598,7 +603,7 @@ export default function LayoutClient({ children }: LayoutClientProps) {
 
       {/* 3. MAIN CONTENT AREA */}
       <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden print:h-auto print:overflow-visible">
-        {PUBLIC_DEMO && <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-950 print:hidden"><span><strong>Fictional demo</strong> · Original H+H workflows. Changes reset on refresh. Use sample data only.</span><div className="flex items-center gap-3"><label>View as <select aria-label="Demo role" value={userRole ?? 'owner'} onChange={e => { localStorage.setItem('hh_user_role', e.target.value); window.location.assign(new URL(e.target.value === 'staff' ? '/market-events' : '/', window.location.origin).href); }} className="min-h-10 rounded border border-amber-300 bg-white px-2"><option value="owner">Owner</option><option value="staff">Staff</option></select></label><button className="min-h-10 underline underline-offset-4" onClick={() => { if (window.confirm('Reset all fictional changes in this tab?')) window.location.reload(); }}>Reset demo</button></div></div>}
+        {PUBLIC_DEMO && <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-950 print:hidden"><span><strong>Fictional demo</strong> · Food operations sandbox. Changes reset on refresh. Use sample data only.</span><div className="flex items-center gap-3"><label>View as <select aria-label="Demo role" value={userRole ?? 'owner'} onChange={e => { localStorage.setItem('hh_user_role', e.target.value); window.location.assign(new URL(e.target.value === 'staff' ? '/market-events' : '/', window.location.origin).href); }} className="min-h-10 rounded border border-amber-300 bg-white px-2"><option value="owner">Owner</option><option value="staff">Staff</option></select></label><button className="min-h-10 underline underline-offset-4" onClick={() => { if (window.confirm('Reset all fictional changes in this tab?')) window.location.reload(); }}>Reset demo</button></div></div>}
         {/* Header bar */}
         <header className="app-safe-header h-16 border-b border-[#ece5da] bg-white/95 backdrop-blur-sm flex items-center justify-between px-3 sm:px-6 shrink-0 print:hidden shadow-xs z-20">
           <div className="flex items-center gap-4">
@@ -620,7 +625,7 @@ export default function LayoutClient({ children }: LayoutClientProps) {
             <button
               type="button"
               onClick={openCommandPalette}
-              aria-label="Search H+H Hub"
+              aria-label="Search Food Operations"
               className="hidden h-10 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 text-slate-600 transition-colors hover:bg-primary-light hover:text-primary sm:flex"
             >
               <Search size={16} />
@@ -702,7 +707,7 @@ export default function LayoutClient({ children }: LayoutClientProps) {
             <div className="flex items-center justify-between border-b border-slate-100 p-5">
               <div>
                 <h2 id="action-center-title" className="font-heading text-lg font-black text-slate-900">Action Center</h2>
-                <p className="mt-1 text-xs font-semibold text-slate-500">Items that need attention across H+H Hub.</p>
+                <p className="mt-1 text-xs font-semibold text-slate-500">Items that need attention across Food Operations.</p>
               </div>
               <button ref={actionCenterCloseRef} type="button" onClick={() => setIsActionCenterOpen(false)} aria-label="Close action center" className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-50"><X size={18} /></button>
             </div>
@@ -817,7 +822,7 @@ export default function LayoutClient({ children }: LayoutClientProps) {
                 <span>↑↓ to select</span>
                 <span>↵ to navigate</span>
               </div>
-              <span>H+H Hub Cmd Palette (Ctrl+K)</span>
+              <span>Food Operations Cmd Palette (Ctrl+K)</span>
             </div>
           </div>
         </div>

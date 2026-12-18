@@ -4,12 +4,12 @@ import LayoutClient from "@/components/LayoutClient";
 import { ToastProvider } from "@/components/ui/Toast";
 
 export const metadata: Metadata = {
-  title: "H+H Hub",
-  description: "H+H Hub — Operations management platform for Handmade+Homemade. Recipe costing, kitchen planning, B2B consignment tracking, and inventory control.",
+  title: "Food Operations",
+  description: "Food Operations — Operations management platform for a fictional food business. Recipe costing, kitchen planning, B2B consignment tracking, and inventory control.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
-    title: "H+H Hub",
+    title: "Food Operations",
     statusBarStyle: "default",
   },
   formatDetection: {

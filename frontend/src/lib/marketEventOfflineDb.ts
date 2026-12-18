@@ -803,7 +803,7 @@ export function createMarketEventOfflineDb(
         databasePromise = null;
         reject(new MarketEventOfflineDbError(
           "database_upgrade_blocked",
-          "Close other H+H Hub tabs so the offline event database can be upgraded.",
+          "Close other Food Operations tabs so the offline event database can be upgraded.",
         ));
       };
       request.onupgradeneeded = () => {

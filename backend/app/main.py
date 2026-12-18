@@ -321,9 +321,9 @@ def run_startup_migrations():
 APP_VERSION = "2.9.0"
 
 app = FastAPI(
-    title="Handmade+Homemade Hub API",
+    title="Food Operations API",
     version=APP_VERSION,
-    description="Operations and business management API for H+H",
+    description="Food manufacturing operations and inventory API",
 )
 
 # Preserve useful client errors, but never disclose SQL, connection strings or
@@ -834,7 +834,7 @@ def reset_test_data(db: Session = Depends(get_db)):
 
 @app.get("/")
 def read_root():
-    return {"message": "Welcome to H+H Food System API. View docs at /docs"}
+    return {"message": "Welcome to the Food Operations API. View docs at /docs"}
 
 
 # ----------------------------------------------------
@@ -2239,7 +2239,7 @@ def subscribe_push(payload: schemas.PushSubscriptionIn, current_user: models.Use
 @app.post("/push/test", dependencies=[Depends(auth.require_owner)])
 def test_push_notifications(db: Session = Depends(get_db)):
     trigger_push_notifications(
-        title="H+H System Status Check",
+        title="Food Operations Status Check",
         body="Verification message: Push notification server channel is active and online.",
         db=db
     )
