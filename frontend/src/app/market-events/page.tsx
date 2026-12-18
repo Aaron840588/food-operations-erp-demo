@@ -3464,7 +3464,7 @@ export default function MarketEventsPage() {
                       <BrainCircuit size={28} className="animate-pulse text-primary" />
                     </div>
                     <div>
-                      <h3 className="text-lg md:text-xl font-heading font-black text-slate-850">H+H Smart Market Assistant</h3>
+                      <h3 className="text-lg md:text-xl font-heading font-black text-slate-850">Market Assistant</h3>
                       <p className="text-xs md:text-sm text-slate-500 mt-1 font-semibold">Artificial Intelligence &amp; Predictive Planning Hub</p>
                     </div>
                   </div>
@@ -4469,7 +4469,7 @@ export default function MarketEventsPage() {
             {/* Header info sheet */}
             <div className="flex justify-between items-start border-b-2 border-slate-200 pb-5">
               <div>
-                <span className="font-heading font-black text-xl tracking-widest text-slate-900 block leading-none">H+H HUB</span>
+                <span className="font-heading font-black text-xl tracking-widest text-slate-900 block leading-none">FOOD OPERATIONS</span>
                 <span className="text-[10px] text-slate-455 uppercase tracking-widest font-black block mt-2">MARKET EVENT CLOSEOUT SUMMARY</span>
                 <span className="text-xs text-slate-400 font-semibold block mt-1">Fictional sample invoice - no payment is collected</span>
               </div>

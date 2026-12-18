@@ -16,7 +16,7 @@ export async function configurePushNotifications(): Promise<NotificationPermissi
     throw new Error("Push notifications are not supported on this device or browser.");
   }
   if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
-    throw new Error("This browser cannot register H+H Hub push alerts.");
+    throw new Error("This browser cannot register Food Operations push alerts.");
   }
 
   const permission = await Notification.requestPermission();

@@ -14,6 +14,7 @@ import json
 import zlib
 from contextvars import ContextVar
 from datetime import date, timedelta
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 import httpx2 as httpx
@@ -145,6 +146,26 @@ def seed(db: Session):
     CostingService.compute_all_sku_costs_in_memory(db, persist=True)
 
 
+def sales_register(db: Session):
+    """Return only sale-time amounts and status. No buyer or payment identifiers."""
+    def entry(channel, number, day, amount, paid):
+        cents = (Decimal(str(amount)) * 100).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+        return dict(channel=channel, number=number, day=day, cents=int(cents), paid=paid)
+
+    rows = [
+        entry("Wholesale", order.id, order.order_date, order.grand_total, order.is_paid)
+        for order in db.query(models.ResellerOrder)
+    ]
+    # Group by the event's business date, even when checkout runs past midnight.
+    sales = db.query(models.MarketEventSale, models.MarketEvent.event_date).join(
+        models.MarketEvent, models.MarketEventSale.event_id == models.MarketEvent.id
+    ).filter(models.MarketEvent.is_deleted.is_(False), models.MarketEvent.status != "Cancelled")
+    for sale, day in sales:
+        paid = not sale.is_preorder or sale.preorder_payment_status == "Paid"
+        rows.append(entry("Market", sale.id, day, sale.total_amount, paid))
+    return sorted(rows, key=lambda row: (row["day"], row["number"]), reverse=True)
+
+
 def install_demo_sandbox(app: FastAPI):
     sandbox = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     # Rebuild routes with a separate dependency provider. Never override the real app.
@@ -195,6 +216,13 @@ def install_demo_sandbox(app: FastAPI):
                     restore(db, call.state)
                 else:
                     seed(db)
+                if path == "/dashboard/sales-register":
+                    if call.role != "owner" or call.method != "GET":
+                        raise HTTPException(403, "Reports require the sample owner view.")
+                    return JSONResponse(
+                        {"state": snapshot(db), "data": sales_register(db), "status": 200},
+                        headers={"Cache-Control": "no-store", "X-Demo-Workspace": "isolated"},
+                    )
                 if path == '/sample-export':
                     if call.role != 'owner' or call.method != 'GET':
                         raise HTTPException(403, 'Sample owner view is required for export.')

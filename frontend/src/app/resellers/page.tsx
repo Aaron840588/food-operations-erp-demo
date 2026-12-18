@@ -258,7 +258,7 @@ export default function ResellersPage() {
       
       // Map return details into printedInvoice state
       setPrintedInvoice({
-        invoiceNumber: `HH-INVS-${res.id.toString().padStart(6, '0')}`,
+        invoiceNumber: `INV-${res.id.toString().padStart(6, '0')}`,
         date: res.order_date,
         customerName: res.reseller_name,
         items: res.items.map((item: any) => {
@@ -871,7 +871,7 @@ export default function ResellersPage() {
                 <tbody className="divide-y divide-slate-100 font-bold">
                   {orders.map((order) => (
                     <TableRow key={order.id}>
-                      <TableCell className="font-mono text-slate-850 font-black">HH-INVS-{order.id.toString().padStart(6, '0')}</TableCell>
+                      <TableCell className="font-mono text-slate-850 font-black">INV-{order.id.toString().padStart(6, '0')}</TableCell>
                       <TableCell className="whitespace-nowrap">{formatDate(order.order_date)}</TableCell>
                       <TableCell className="text-slate-900 text-xs font-black">{order.reseller_name}</TableCell>
                       <TableCell className="max-w-sm">
@@ -912,7 +912,7 @@ export default function ResellersPage() {
                           <button
                             onClick={() => {
                               setPrintedInvoice({
-                                invoiceNumber: `HH-INVS-${order.id.toString().padStart(6, '0')}`,
+                                invoiceNumber: `INV-${order.id.toString().padStart(6, '0')}`,
                                 date: order.order_date,
                                 customerName: order.reseller_name,
                                 items: order.items.map((item: any) => ({
@@ -982,7 +982,7 @@ export default function ResellersPage() {
       {(() => {
         const invoiceData = activeOrderItems.length > 0 
           ? {
-              invoiceNumber: `HH-INVS-${new Date(orderDate).getTime().toString().slice(-6)}`,
+              invoiceNumber: `INV-${new Date(orderDate).getTime().toString().slice(-6)}`,
               date: orderDate,
               customerName: resellerName || "(Enter customer name)",
               items: activeOrderItems.map(item => {
@@ -1031,7 +1031,7 @@ export default function ResellersPage() {
               {/* Receipt Header */}
               <div className="flex justify-between items-start border-b-2 border-slate-200 pb-6 print:pb-3">
                 <div>
-                  <span className="font-heading font-black text-2xl print:text-lg tracking-widest text-slate-900 block leading-none">H+H HUB</span>
+                  <span className="font-heading font-black text-2xl print:text-lg tracking-widest text-slate-900 block leading-none">FOOD OPERATIONS</span>
                   <span className="text-[10px] print:text-[8px] text-slate-455 uppercase tracking-widest font-black block mt-2 print:mt-1">PREMIUM SPREADS & FOOD PRODUCTS</span>
                   <span className="text-xs print:text-[9px] text-slate-400 font-semibold block mt-1 print:mt-0.5">Fictional sample invoice - no payment is collected</span>
                 </div>
@@ -1116,7 +1116,7 @@ export default function ResellersPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-8 border-t border-slate-200 text-xs font-semibold text-slate-400 leading-relaxed print:pt-3 print:gap-4 print:text-[9px]">
                 <div className="space-y-1.5">
                   <span className="text-xs print:text-[10px] text-slate-500 font-black uppercase tracking-wider block">Payment Instructions</span>
-                  <p>Please request payment details from the H+H owner.</p>
+                  <p>Sample invoice only. No payment is due.</p>
                   <p className="text-[10px] print:text-[8px] text-slate-455 italic">Fictional sample invoice. No payment or receipt submission is required.</p>
                 </div>
                 <div className="flex flex-col justify-end items-end h-32 print:h-12">

@@ -15,7 +15,7 @@ test("original screens load sample data with no private/cloud connections", asyn
   });
   await page.goto("/");
   await expect(
-    page.getByText("Original H+H workflows.", { exact: false }),
+    page.getByText("Food operations sandbox.", { exact: false }),
   ).toBeVisible();
   const screens = [
     "Inventory",
@@ -85,7 +85,7 @@ test("wholesale sale creates invoice and changes stock in the original interface
     .click();
   await page.getByRole("button", { name: /Confirm.*Log Sale/ }).click();
   await expect(page.getByText(/Sample browser customer/).first()).toBeVisible();
-  await expect(page.getByText(/HH-INVS-/).first()).toBeVisible();
+  await expect(page.getByText(/INV-/).first()).toBeVisible();
   await page.screenshot({
     path: "test-results/screens/wholesale-invoice.png",
     fullPage: true,
@@ -155,4 +155,50 @@ test('public preorder default route loads sample catalog without 404 or errors',
   await expect(page.getByText(/Basil pesto/i).first()).toBeVisible({ timeout: 15000 });
   expect(failures).toEqual([]);
   expect(errors).toEqual([]);
+});
+
+test("owner reports separate sample figures from actual session sales", async ({ page }) => {
+  await page.goto("/analytics");
+  await expect(page.getByText("Example figures.")).toBeVisible();
+  await page.screenshot({path:"test-results/screens/report-overview.png",fullPage:true});
+  await page.getByRole("link", {name:"Daily tally",exact:true}).click();
+  await page.getByLabel("Business date").selectOption("2026-12-03");
+  await page.getByLabel("Payment status").selectOption("Open");
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", {name:"Export CSV"}).click();
+  const file = await download;
+  const { readFile } = await import("node:fs/promises");
+  const lines = (await readFile(await file.path(), "utf8")).split("\r\n");
+  expect(lines.slice(1)).toEqual(["2026-12-03,INV-000004,Wholesale,Open,1465.00"]);
+  await page.getByRole("link",{name:"Sales register",exact:true}).click();
+  await expect(page.getByLabel("Payment status")).toHaveValue("Open");
+  await expect(page.getByLabel("Business date")).toHaveValue("2026-12-03");
+  await page.getByRole("button",{name:"Use session sales"}).click();
+  await expect(page.getByText(/Record a wholesale/)).toBeVisible();
+  await page.getByRole("navigation",{name:"Primary navigation"}).getByRole("link",{name:"Wholesale POS"}).click();
+  await page.getByPlaceholder("e.g. Ms. Anna Dolores").fill("Sample report buyer");
+  await page.getByRole("button",{name:"+ Add to Order",exact:true}).first().click();
+  await page.getByRole("button",{name:/Confirm.*Log Sale/}).click();
+  await expect(page.getByText(/INV-000001/).first()).toBeVisible();
+
+  await page.getByRole("link",{name:"Sales reports",exact:true}).click({timeout:7000});
+  await expect(page.getByText("Session activity.")).toBeVisible();
+  await page.getByRole("link",{name:"Sales register",exact:true}).click();
+  await expect(page.getByText("INV-000001",{exact:true})).toBeVisible();
+  await expect(page.getByText("Sample report buyer")).toHaveCount(0);
+});
+
+test("mobile reports fit the viewport and staff cannot access reports", async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto("/analytics");
+  await expect(page.getByText("Example figures.")).toBeVisible();
+  await page.screenshot({path:"test-results/screens/mobile-reports.png",fullPage:true});
+  expect(await page.locator("main").evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
+  await page.getByLabel("Demo role").selectOption("staff");
+  await expect(page).toHaveURL(/market-events$/);
+  for(const route of ["/analytics","/books","/market-events/tally"]){
+    await page.goto(route);
+    await expect(page).toHaveURL(/market-events$/);
+    await expect(page.getByRole("link",{name:"Sales reports"})).toHaveCount(0);
+  }
 });

@@ -25,6 +25,50 @@ class DemoWorkspaceTests(unittest.IsolatedAsyncioTestCase):
         self.state = data['state']
         return data
 
+    async def test_market_register_uses_event_date_and_excludes_cancelled_sales_and_tips(self):
+        from sqlalchemy import create_engine
+        from sqlalchemy.orm import Session
+        from app import models
+        from app.demo_sandbox import sales_register
+
+        with Session(create_engine("sqlite://")) as db:
+            for model in (models.ResellerOrder, models.MarketEvent, models.MarketEventSale):
+                model.__table__.create(db.get_bind())
+            for number, status in enumerate(("Active", "Cancelled"), 1):
+                db.add(models.MarketEvent(id=number, name="Example", event_date="2026-12-01",
+                                          location="Sample", status=status))
+                db.add(models.MarketEventSale(id=number, event_id=number, payment_method="Cash",
+                                              total_amount=31.25, tip_amount=5, is_preorder=True,
+                                              preorder_payment_status="Unpaid"))
+            db.flush()
+            row = dict(channel="Market", number=1, day="2026-12-01", cents=3125, paid=False)
+            self.assertEqual(sales_register(db), [row])
+            db.get(models.MarketEventSale, 1).preorder_payment_status = "Paid"
+            self.assertEqual(sales_register(db), [dict(row, paid=True)])
+            db.get(models.MarketEvent, 1).is_deleted = True
+            self.assertEqual(sales_register(db), [])
+
+    async def test_sales_register_is_owner_only_and_uses_session_invoices(self):
+        path = "/dashboard/sales-register"
+        self.assertEqual((await self.call(path))["data"], [])
+        for role, method in [("staff", "GET"), ("owner", "POST")]:
+            response = await self.client.post("/demo-workspace", json={
+                "path": path, "method": method, "role": role, "state": self.state,
+            })
+            self.assertEqual(response.status_code, 403)
+        day = date.today().isoformat()
+        order = (await self.call("/resellers/orders", "POST", {
+            "reseller_name": "Sample buyer", "order_date": day, "tax_rate": 0,
+            "items": [{"sku": "PESTO-180", "quantity": 2}],
+        }))["data"]
+        row = {"channel": "Wholesale", "number": order["id"], "day": day,
+               "cents": round(order["grand_total"] * 100), "paid": False}
+        self.assertEqual((await self.call(path))["data"], [row])
+        await self.call(f"/resellers/orders/{order['id']}/pay", "POST")
+        self.assertEqual((await self.call(path))["data"], [dict(row, paid=True)])
+        self.state = None
+        self.assertEqual((await self.call(path))["data"], [])
+
     async def test_original_read_screens_are_backed_by_isolated_sample_database(self):
         for path in ['/products', '/raw-ingredients', '/warehouses', '/warehouses/stocks', '/costing/analysis', '/costing/recipes', '/production/catalog', '/production/plans', '/dashboard/summary', '/consignment/partners', '/resellers/orders', '/tasks/cleaning', '/tasks/maintenance', '/timesheets', '/timesheets/calculator', '/gift-sets', '/gift-sets/overhead-rates', '/users', '/market-events', '/preorders', '/preorders/forms']:
             with self.subTest(path=path):

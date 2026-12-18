@@ -398,7 +398,7 @@ export function GoogleSheetsSyncPanel() {
                 <span className="text-xs font-black uppercase tracking-wide">Automatic when enabled</span>
               </div>
               <p className="mt-2 text-xs font-semibold leading-relaxed text-emerald-900">
-                H+H Price (SRP) and Reseller&apos;s Price, matched by a unique SKU. Price jumps above {config?.auto_apply_max_price_change_pct ?? 25}% stay for review.
+                Food Operations Price (SRP) and Reseller&apos;s Price, matched by a unique SKU. Price jumps above {config?.auto_apply_max_price_change_pct ?? 25}% stay for review.
               </p>
             </div>
             <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4">
@@ -509,7 +509,7 @@ export function GoogleSheetsSyncPanel() {
                     </span>
                     <div className="mt-2 grid gap-2 sm:grid-cols-[minmax(0,1fr)_24px_minmax(0,1fr)] sm:items-center">
                       <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-                        <span className="block text-[10px] font-black uppercase text-slate-400">Current H+H</span>
+                        <span className="block text-[10px] font-black uppercase text-slate-400">Current Food Operations</span>
                         <span className="mt-1 block break-words text-sm font-black text-slate-800">{displayValue(change, change.previous_value)}</span>
                       </div>
                       <ArrowRight className="mx-auto hidden text-slate-400 sm:block" size={18} aria-hidden="true" />

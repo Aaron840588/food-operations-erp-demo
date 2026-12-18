@@ -10,6 +10,12 @@ This fictional-data sandbox shows how inventory, recipe costs, production, and s
 2. Use Wholesale POS to log a sale for that product. Check the invoice and return to Inventory to see the stock change.
 3. Refresh the page to restore the original sample records. You can also switch between Owner and Staff in the demo banner.
 
+## Owner reports
+
+Open **Sales reports** to compare wholesale invoices and market sales. With an empty session, the report shows a labeled example. Choose **Use session sales** to see only transactions from your tab. After logging a sale, use the sidebar to return without refreshing.
+
+The overview compares channels, the daily tally groups by invoice or event date, and the register lists individual sales. Date, channel, and payment filters carry between views. Export CSV downloads the filtered rows without buyer details. These reports exclude consignment, expenses, refunds, and tips. They are a sales register, not a full accounting system.
+
 ## What was tested
 
 On December 17, 2026, six Chromium checks passed against the [deployed revision](https://github.com/Aaron840588/food-operations-erp-demo/commit/700d34c3d1a4ffa373a8a6a8821d92658874ff6f). They covered screen navigation, task updates and reset, a wholesale sale and stock change, mobile navigation, sample exports, and the preorder catalog. The local frontend build and nine helper tests also passed.

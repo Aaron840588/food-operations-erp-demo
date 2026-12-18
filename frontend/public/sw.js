@@ -5,7 +5,7 @@ const STATIC_ASSETS = [
   '/inventory',
   '/manifest.json',
   '/favicon.ico',
-  '/hh-logo.png'
+  '/grain.svg'
 ];
 
 self.addEventListener('install', function(event) {
@@ -132,19 +132,19 @@ self.addEventListener('fetch', function(event) {
 
 // Push event listener
 self.addEventListener('push', function(event) {
-  let data = { title: 'H+H Hub', body: 'New stock update ready.' };
+  let data = { title: 'Food Operations', body: 'New stock update ready.' };
   if (event.data) {
     try {
       data = event.data.json();
     } catch {
-      data = { title: 'H+H Hub', body: event.data.text() };
+      data = { title: 'Food Operations', body: event.data.text() };
     }
   }
   
   const options = {
     body: data.body,
-    icon: '/hh-logo.png',
-    badge: '/hh-logo.png',
+    icon: '/grain.svg',
+    badge: '/grain.svg',
     vibrate: [100, 50, 100],
     data: {
       dateOfArrival: Date.now(),

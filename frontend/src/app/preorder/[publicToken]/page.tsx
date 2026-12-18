@@ -279,7 +279,7 @@ export default function PublicPreorderPage() {
       return;
     }
     if (total <= 0) {
-      setError("This order has an invalid total. Remove the affected item and contact H+H.");
+      setError("This order has an invalid total. Remove the affected item and contact Food Operations.");
       return;
     }
     if (!draft.contactPhone.trim() && !draft.contactEmail.trim()) {
@@ -348,7 +348,7 @@ export default function PublicPreorderPage() {
         <section className="w-full max-w-md rounded-3xl border border-rose-200 bg-white p-6 text-center shadow-lg">
           <AlertCircle className="mx-auto text-rose-600" size={36} aria-hidden="true" />
           <h1 className="mt-4 font-heading text-2xl font-black text-slate-900">Pre-order link unavailable</h1>
-          <p className="mt-2 text-base text-slate-600">{error ?? "Ask H+H for an updated pre-order link."}</p>
+          <p className="mt-2 text-base text-slate-600">{error ?? "Ask Food Operations for an updated pre-order link."}</p>
         </section>
       </main>
     );
@@ -359,7 +359,7 @@ export default function PublicPreorderPage() {
       <main className="min-h-[100svh] bg-[#f4eee3] px-4 py-8 sm:px-6">
         <section className="mx-auto w-full max-w-xl rounded-3xl border border-emerald-200 bg-white p-5 shadow-lg sm:p-8">
           <div className="flex justify-center">
-            <Image src="/hh-logo.png" alt="Handmade and Homemade" width={88} height={88} priority />
+            <Image src="/grain.svg" alt="Food operations" width={88} height={88} priority />
           </div>
           <CheckCircle2 className="mx-auto mt-4 text-emerald-600" size={44} aria-hidden="true" />
           <h1 className="mt-3 text-center font-heading text-3xl font-black text-slate-900">Pre-order received</h1>
@@ -384,7 +384,7 @@ export default function PublicPreorderPage() {
             <strong className="font-mono text-xl tabular-nums">{formatCurrency(Number(receipt.total_amount))}</strong>
           </div>
           <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900">
-            Stock is confirmed during H+H’s fulfillment review. This submission does not reserve inventory yet.
+            Stock is confirmed during order review. This submission does not reserve inventory yet.
           </div>
         </section>
       </main>
@@ -395,9 +395,9 @@ export default function PublicPreorderPage() {
     <main className="min-h-[100svh] overflow-x-clip bg-[#f4eee3] pb-28 text-slate-900 md:pb-10">
       <header className="border-b border-[#dfd5c6] bg-white/95 px-4 py-4 backdrop-blur sm:px-6">
         <div className="mx-auto flex max-w-6xl items-center gap-3">
-          <Image src="/hh-logo.png" alt="Handmade and Homemade" width={52} height={52} priority />
+          <Image src="/grain.svg" alt="Food operations" width={52} height={52} priority />
           <div className="min-w-0">
-            <p className="text-xs font-black uppercase tracking-[0.18em] text-primary">H+H customer pre-order</p>
+            <p className="text-xs font-black uppercase tracking-[0.18em] text-primary">Food Operations customer pre-order</p>
             <h1 className="truncate font-heading text-xl font-black text-slate-950 sm:text-2xl">
               {(catalog.form_name || "").replace(/^default\s+/i, "").trim() || "Customer Pre-Order Form"}
             </h1>
@@ -657,7 +657,7 @@ export default function PublicPreorderPage() {
                       <span>CLIENT WILL SHOULDER DELIVERY FEE</span>
                     </div>
                     <p className="text-xs font-semibold text-amber-900 leading-relaxed">
-                      Customer to book their own delivery service (e.g. Lalamove, Maxim, Grab Express) once H+H confirms order readiness.
+                      Customer to book their own delivery service (e.g. Lalamove, Maxim, Grab Express) once the order is ready.
                     </p>
                   </div>
                   <label className="block space-y-1.5 text-sm font-bold text-slate-800">
@@ -711,7 +711,7 @@ export default function PublicPreorderPage() {
 
               <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-3 text-sm text-amber-900">
                 <ShieldCheck size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
-                <p><strong>Inventory notice:</strong> H+H reviews availability before confirming. Submitting does not reserve stock.</p>
+                <p><strong>Inventory notice:</strong> Food Operations reviews availability before confirming. Submitting does not reserve stock.</p>
               </div>
 
               <button
